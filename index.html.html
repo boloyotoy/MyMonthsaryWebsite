@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Monthsary ❤️</title>
+  <style>
+    /* Intro Page Styles */
+    .intro-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    .intro-content {
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    
+    .intro-title {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .intro-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .heart-button {
+      width: 120px;
+      height: 120px;
+      background: #ff4d6d;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    
+    .heart-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .heart-button:active {
+      transform: scale(0.95);
+    }
+    
+    .heart-icon {
+      font-size: 60px;
+      color: white;
+    }
+    
+    .intro-instruction {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Main Page Styles (initially hidden) */
+    .main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 100px; /* Space for the grass */
+    }
+
+    header {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border-bottom: 2px solid #ff9eb5;
+      z-index: 10;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color: #ff4d6d;
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    /* Gallery Button */
+    .gallery-btn {
+      background: #ff7aa2;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 100;
+    }
+
+    .gallery-btn:hover {
+      background: #ff5286;
+    }
+
+    /* Gallery Modal */
+    .gallery-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      overflow: auto;
+    }
+
+    .gallery-content {
+      position: relative;
+      padding: 60px 20px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .close-gallery {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Envelope + Letter */
+    .envelope-container {
+      margin: 100px auto;
+      width: 300px; 
+      height: 180px;
+      position: relative;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .envelope-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .letter {
+      width: 800px;
+      max-width: 800px;
+      height: auto;
+      background: white;
+      border-radius: 50px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+      padding: 25px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      position: relative;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      z-index: 3;
+      transition: opacity 0.7s ease-in-out;
+      text-align: center;
+    }
+
+    .envelope-hidden img {
+      opacity: 0; 
+    }
+
+    .envelope-hidden .letter {
+      opacity: 1;
+    }
+
+    /* Slideshow */
+    .slideshow-container {
+      position: relative;
+      max-width: 350px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      width: 350px;
+      height: 450px;
+      object-fit: cover;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 50%;
+      font-size: 18px;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* Flower Section */
+    .flower-section, .flower-page {
+      margin: 30px;
+      z-index: 10;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      background: #ff7aa2;
+      color: white;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff5286;
+    }
+
+    .flower-page {
+      display: none;
+      z-index: 10;
+      position: relative;
+    }
+
+    .flower-page img {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    .flower-letter {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 1.2em;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Grass and Flowers at Bottom */
+    .grass-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 5;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .grass-container:active {
+      cursor: grabbing;
+    }
+
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath fill='%235c9b4a' d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25'/%3E%3Cpath fill='%2368ae54' d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z' opacity='.5'/%3E%3Cpath fill='%237cc25f' d='M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      z-index: 5;
+    }
+
+    .bottom-flowers {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .bottom-flower {
+      position: absolute;
+      font-size: 24px;
+      bottom: 15px;
+      z-index: 6;
+      animation: sway 3s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Cute houses background */
+    .houses-background {
+      position: fixed;
+      bottom: 80px;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .house {
+      position: absolute;
+      bottom: 0;
+      width: 80px;
+      height: 80px;
+      background: #ffb8c9;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .house:before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      width: 90px;
+      height: 30px;
+      background: #ff7aa2;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .house-window {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fffacd;
+      border-radius: 50%;
+      border: 2px solid #ff7aa2;
+    }
+
+    .house-door {
+      position: absolute;
+      width: 20px;
+      height: 30px;
+      background: #a0522d;
+      bottom: 0;
+      border-radius: 5px 5px 0 0;
+    }
+
+    /* Additional hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .heart:before, .heart:after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart:before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart:after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(45deg) scale(1.1); }
+    }
+
+    /* Floating hearts and flowers */
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Page -->
+  <div class="intro-page" id="introPage">
+    <div class="intro-content">
+      <h1 class="intro-title">Our 40th Monthsary</h1>
+      <p class="intro-subtitle">Touch the heart to open our special journey</p>
+      <div class="heart-button" id="heartButton">
+        <div class="heart-icon">❤️</div>
+      </div>
+      <p class="intro-instruction">Click or tap the heart to continue</p>
+    </div>
+  </div>
+
+  <!-- Main Content (initially hidden) -->
+  <div class="main-content" id="mainContent">
+    <header>
+      <h1>40th Monthsary 💖</h1>
+      <button class="gallery-btn" onclick="openGallery()">📸 Gallery</button>
+    </header>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="gallery-modal">
+      <div class="gallery-content">
+        <span class="close-gallery" onclick="closeGallery()">&times;</span>
+        <h2 style="color: white;">Our Memories</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="m1.jpg" alt="Memory 1"></div>
+          <div class="gallery-item"><img src="m2.jpg" alt="Memory 2"></div>
+          <div class="gallery-item"><img src="m3.jpg" alt="Memory 3"></div>
+          <div class="gallery-item"><img src="m4.jpg" alt="Memory 4"></div>
+          <div class="gallery-item"><img src="m5.jpg" alt="Memory 5"></div>
+          <div class="gallery-item"><img src="m6.jpg" alt="Memory 6"></div>
+          <div class="gallery-item"><img src="m7.jpg" alt="Memory 7"></div>
+          <div class="gallery-item"><img src="m8.jpg" alt="Memory 8"></div>
+          <div class="gallery-item"><img src="m9.jpg" alt="Memory 9"></div>
+          <div class="gallery-item"><img src="m10.jpg" alt="Memory 10"></div>
+          <div class="gallery-item"><img src="m11.jpg" alt="Memory 11"></div>
+          <div class="gallery-item"><img src="m12.jpg" alt="Memory 12"></div>
+          <div class="gallery-item"><img src="m13.jpg" alt="Memory 13"></div>
+          <div class="gallery-item"><img src="m14.jpg" alt="Memory 14"></div>
+          <div class="gallery-item"><img src="m15.jpg" alt="Memory 15"></div>
+          <div class="gallery-item"><img src="m16.jpg" alt="Memory 16"></div>
+          <div class="gallery-item"><img src="m17.jpg" alt="Memory 17"></div>
+          <div class="gallery-item"><img src="m18.jpg" alt="Memory 18"></div>
+          <div class="gallery-item"><img src="m19.jpg" alt="Memory 19"></div>
+          <div class="gallery-item"><img src="m20.jpg" alt="Memory 20"></div>
+          <div class="gallery-item"><img src="m21.jpg" alt="Memory 21"></div>
+          <div class="gallery-item"><img src="m22.jpg" alt="Memory 22"></div>
+          <div class="gallery-item"><img src="m23.jpg" alt="Memory 23"></div>
+          <div class="gallery-item"><img src="m24.jpg" alt="Memory 24"></div>
+          <div class="gallery-item"><img src="m25.jpg" alt="Memory 25"></div>
+          <div class="gallery-item"><img src="m26.jpg" alt="Memory 26"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Envelope -->
+    <div class="envelope-container" id="envelope" onclick="showLetter()">
+      <img src="e.png" alt="Envelope Image">
+      <div class="letter">
+        Happy Monthsary my bb! 💕
+       40th monthsary nata b, Thank you for being my bf and trusting me. Thank you for accepting me as I am. I always cherish you b and all the memories that we had, we still have a 
+       lot of memories and journey to come pa and ill be there always for you. Sorry for the times that I made you sad and cry, I never meant to hurt you b. Please forgive me. I love you so much my baby Jesha.
+       More monthsary to come b. I love you so much.
+        <br><br>
+        Yours always,
+        <br>
+        <b>AlanielBb</b>
+      </div>
+    </div>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container">
+      <div class="slides" id="slides">
+        <img src="1.jpg" alt="Us 1">
+        <img src="2.jpg" alt="Us 2">
+        <img src="3.jpg" alt="Us 3">
+        <img src="4.jpg" alt="Us 4">
+        <img src="5.jpg" alt="Us 5">
+        <img src="6.jpg" alt="Us 6">
+        <img src="7.jpg" alt="Us 7">
+        <img src="8.jpg" alt="Us 8">
+      </div>
+      <button class="prev" onclick="moveSlide(-1)">❮</button>
+      <button class="next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <!-- Flower Section -->
+    <section class="flower-section">
+      <button onclick="showFlowerPage()">🌸 Surprise Flower 🌸</button>
+    </section>
+
+    <!-- Flower Page -->
+    <section id="flower-page" class="flower-page">
+      <img src="b.png" alt="Flower Image">
+      <div class="flower-letter">
+        <p>
+          Here is your flower, Just like this flower, my love for you keeps blooming 🌸.<br>
+          Thank you for being the sunshine in my life.<br>
+          Happy Monthsary, my forever love. ❤️
+        </p>
+      </div>
+      <button onclick="backToMain()">⬅ Back</button>
+    </section>
+
+    <!-- Grass and Flowers at Bottom -->
+    <div class="grass-container" id="grassContainer">
+      <div class="grass"></div>
+      <div class="bottom-flowers" id="bottomFlowers"></div>
+    </div>
+
+    <!-- Cute houses background -->
+    <div class="houses-background" id="housesBackground"></div>
+
+    <!-- Additional hearts in background -->
+    <div id="backgroundHearts"></div>
+  </div>
+
+  <script>
+    // Intro page functionality
+    function initIntro() {
+      const introPage = document.getElementById('introPage');
+      const mainContent = document.getElementById('mainContent');
+      const heartButton = document.getElementById('heartButton');
+      
+      heartButton.addEventListener('click', function() {
+        // Fade out intro page
+        introPage.style.opacity = '0';
+        
+        // After fade out completes, hide intro and show main content
+        setTimeout(function() {
+          introPage.style.display = 'none';
+          mainContent.style.display = 'block';
+          
+          // Fade in main content
+          setTimeout(function() {
+            mainContent.style.opacity = '1';
+          }, 50);
+        }, 1000);
+      });
+      
+      // Also support touch events for mobile
+      heartButton.addEventListener('touchstart', function() {
+        // Fade out intro page
+        introPage.style.opacity = '0';
+        
+        // After fade out completes, hide intro and show main content
+        setTimeout(function() {
+          introPage.style.display = 'none';
+          mainContent.style.display = 'block';
+          
+          // Fade in main content
+          setTimeout(function() {
+            mainContent.style.opacity = '1';
+          }, 50);
+        }, 1000);
+      });
+    }
+
+    // Envelope toggle
+    function showLetter() {
+      const envelope = document.getElementById("envelope");
+      envelope.classList.add("envelope-hidden");
+    }
+
+    // Slideshow
+    let currentIndex = 0;
+    const slides = document.getElementById("slides");
+    const totalSlides = slides.children.length;
+
+    function moveSlide(direction) {
+      currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(-${currentIndex * 350}px)`;
+    }
+
+    let startX = 0;
+    slides.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    slides.addEventListener("touchend", (e) => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) moveSlide(1);
+      if (endX - startX > 50) moveSlide(-1);
+    });
+
+    // Flower Page
+    function showFlowerPage() {
+      document.getElementById("flower-page").style.display = "block";
+      document.getElementById("envelope").style.display = "none";
+      document.querySelector('.slideshow-container').style.display = "none";
+      document.querySelector('.flower-section').style.display = "none";
+    }
+
+    function backToMain() {
+      document.getElementById("flower-page").style.display = "none";
+      document.getElementById("envelope").style.display = "block";
+      document.querySelector('.slideshow-container').style.display = "block";
+      document.querySelector('.flower-section').style.display = "block";
+      document.getElementById("envelope").classList.remove("envelope-hidden");
+    }
+
+    // Gallery functions
+    function openGallery() {
+      document.getElementById("galleryModal").style.display = "block";
+    }
+
+    function closeGallery() {
+      document.getElementById("galleryModal").style.display = "none";
+    }
+
+    // Close gallery when clicking outside content
+    window.onclick = function(event) {
+      const modal = document.getElementById("galleryModal");
+      if (event.target == modal) {
+        closeGallery();
+      }
+    }
+
+    // Create bottom flowers
+    function createBottomFlowers() {
+      const bottomFlowers = document.getElementById("bottomFlowers");
+      const flowerEmojis = ["🌸", "🌹", "🌺", "🌻", "🌷", "💐", "🌼"];
+      
+      for (let i = 0; i < 15; i++) {
+        const flower = document.createElement("div");
+        flower.classList.add("bottom-flower");
+        flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+        flower.style.left = Math.random() * 100 + "%";
+        flower.style.animationDelay = (Math.random() * 2) + "s";
+        bottomFlowers.appendChild(flower);
+      }
+    }
+
+    // Create cute houses background
+    function createHouses() {
+      const housesBackground = document.getElementById("housesBackground");
+      
+      for (let i = 0; i < 8; i++) {
+        const house = document.createElement("div");
+        house.classList.add("house");
+        house.style.left = (i * 120 + Math.random() * 40) + "px";
+        house.style.transform = `scale(${0.7 + Math.random() * 0.6})`;
+        
+        // Add windows
+        for (let w = 0; w < 2; w++) {
+          const window = document.createElement("div");
+          window.classList.add("house-window");
+          window.style.left = (15 + w * 40) + "px";
+          window.style.top = "20px";
+          house.appendChild(window);
+        }
+        
+        // Add door
+        const door = document.createElement("div");
+        door.classList.add("house-door");
+        door.style.left = "30px";
+        house.appendChild(door);
+        
+        housesBackground.appendChild(house);
+      }
+    }
+
+    // Create additional hearts in background
+    function createBackgroundHearts() {
+      const backgroundHearts = document.getElementById("backgroundHearts");
+      
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.animationDelay = (Math.random() * 2) + "s";
+        heart.style.opacity = 0.2 + Math.random() * 0.3;
+        heart.style.transform = `rotate(45deg) scale(${0.5 + Math.random() * 0.7})`;
+        backgroundHearts.appendChild(heart);
+      }
+    }
+
+    // Make grass movable
+    function setupMovableGrass() {
+      const grassContainer = document.getElementById("grassContainer");
+      let isDragging = false;
+      let startX, startY, initialX, initialY;
+      
+      grassContainer.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initialX = grassContainer.offsetLeft;
+        initialY = grassContainer.offsetTop;
+        grassContainer.style.cursor = 'grabbing';
+      });
+      
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        
+        grassContainer.style.left = initialX + dx + 'px';
+        grassContainer.style.top = initialY + dy + 'px';
+      });
+      
+      document.addEventListener('mouseup', () => {
+        isDragging = false;
+        grassContainer.style.cursor = 'grab';
+      });
+      
+      // Touch events for mobile
+      grassContainer.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        initialX = grassContainer.offsetLeft;
+        initialY = grassContainer.offsetTop;
+        e.preventDefault();
+      });
+      
+      document.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        
+        grassContainer.style.left = initialX + dx + 'px';
+        grassContainer.style.top = initialY + dy + 'px';
+        e.preventDefault();
+      });
+      
+      document.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+    }
+
+    // Floating hearts and flowers (all pages)
+    const emojis = ["🌸","❤️"];
+    function createFloatingEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("floating");
+      emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = 5 + Math.random() * 5 + "s";
+      emoji.style.fontSize = 20 + Math.random()*30 + "px";
+      document.body.appendChild(emoji);
+      setTimeout(() => emoji.remove(), 10000);
+    }
+
+    // Initialize
+    window.onload = function() {
+      initIntro();
+      createBottomFlowers();
+      createHouses();
+      createBackgroundHearts();
+      setupMovableGrass();
+      setInterval(createFloatingEmoji, 400); // continuously floating
+    };
+  </script>
+
+</body>
+</html>
